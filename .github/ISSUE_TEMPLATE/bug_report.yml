@@ -1,0 +1,49 @@
+name: Bug report
+description: A contract that never shows up, never completes, or says something odd.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report! Celino's Scraptacular reads every one of them on air,
+        even the ones that start with "so, about that claw".
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Which contract, where, and what you expected instead. A screenshot of the contract helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to get there
+      description: What you did before it happened: what you grabbed, with what (claw, KAS), and how you brought it home.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: This pack, Contract Configurator, ScrapYard (if installed).
+      placeholder: "SpaceSalvageContracts 0.1.0, CC 2.13.4, ScrapYard 2.2.2.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Game language
+      options:
+        - English
+        - Português (Brasil)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: KSP.log
+      description: |
+        Attach `KSP.log` from the game folder (drag the file here), taken right after the
+        problem, before restarting the game. Lines starting with `[ContractConfigurator]` are
+        the most useful ones.
+    validations:
+      required: true
