@@ -11,4 +11,4 @@ loud, with background music.
 - English and Brazilian Portuguese texts.
 - Up to two Salvage Runs at a time, each following its own piece of debris. Needs Contract
   Configurator 2.14.0 or newer.
-- Flown in a career save so far: not yet. Automated test rounds in KSP-dev only.
+- Flown in a career save so far: not yet. Automated test rounds in a test install only.

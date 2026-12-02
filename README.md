@@ -1,9 +1,12 @@
+<p align="center"><img src="docs/images/opening.jpg" alt="A salvage craft grabs an old spent stage with its claw in low orbit, floodlights on the catch, while a kerbal in an orange suit floats nearby and shows it off." width="800"></p>
+
 <h1 align="center">Space Salvage Contracts</h1>
 
 <p align="center"><i>The most spectacular scrap salvage in the Kerbol system! Probably.</i></p>
 
 <p align="center">
   <a href="https://github.com/celino/SpaceSalvageContracts/actions/workflows/build.yml"><img alt="Build" src="https://github.com/celino/SpaceSalvageContracts/actions/workflows/build.yml/badge.svg"></a>
+  <img alt="Status: test build, not played yet" src="https://img.shields.io/badge/status-test%20build-c0392b">
   <img alt="KSP 1.12" src="https://img.shields.io/badge/KSP-1.12-1e6fb8">
   <img alt="Contract Configurator 2.14.0+" src="https://img.shields.io/badge/Contract%20Configurator-2.14.0%2B-6a3fb5">
   <img alt="Languages: English, Português (Brasil)" src="https://img.shields.io/badge/languages-en%20%7C%20pt--br-2f8a4e">
@@ -11,9 +14,9 @@
   <img alt="Made with AI assistance, reviewed and tested by a human" src="https://img.shields.io/badge/made%20with-AI%20assistance-8a8a8a">
 </p>
 
-> **Work in progress, not released yet.** One contract and one agency so far. It has only been
-> flown in automated test rounds; the rest of the plan is still on the drawing board. Don't put it
-> in a career you care about yet.
+> **Status: test build, not released.** One contract and one agency so far. It has only been flown
+> in automated test rounds in a test install; the first flight in a real career is still pending.
+> Don't put it in a career you care about yet.
 
 [Contract Configurator](https://github.com/KSP-RO/ContractConfigurator) contracts about space junk.
 A long career leaves dozens of spent stages and fairings in orbit, and the only way to get rid of
@@ -22,9 +25,9 @@ them.
 
 ## Contracts
 
-| Contract | Agency | What to do |
-|---|---|---|
-| **Salvage Run** | Celino's Scraptacular | Grab a piece of debris that is really in orbit of your home world, in your own save, with a claw. Bring it down and recover it. Higher debris pays more. |
+| Contract | Agency | What to do | Pays |
+|---|---|---|---|
+| **Salvage Run** | Celino's Scraptacular | Grab a piece of debris that is really in orbit of your home world, in your own save, with a claw. Bring it down and recover it. | 4,000 up front; on completion 15,000 plus 30 per km of the debris' altitude, rounded to 1,000, up to 45,000 (about 18,000 at 100 km). You have 426 days. |
 
 The contract only shows up when the Advanced Grabbing Unit is unlocked and there is debris above
 the atmosphere. Up to two Salvage Runs can be active at a time, each for its own piece of debris.
@@ -34,16 +37,28 @@ its used-parts inventory, like any other recovery.
 
 ## Requirements
 
+- KSP 1.12.x (tested on 1.12.5).
 - **[Contract Configurator](https://github.com/KSP-RO/ContractConfigurator) 2.14.0 or newer.** Older versions lose track of the debris after the grab, and the contract never completes.
 - Nothing else. ScrapYard is optional.
 
 ## Install
 
-Copy `GameData/ContractPacks/SpaceSalvageContracts` into your `GameData`.
+Download the zip from the [releases](https://github.com/celino/SpaceSalvageContracts/releases) and
+copy `GameData/ContractPacks/SpaceSalvageContracts` into your `GameData`.
 
 ## Known issues
 
-- None known yet.
+- **Contract Configurator older than 2.14.0 is not blocked.** The pack asks for 2.14.0, but
+  Contract Configurator only warns. With an older version the contract can lose track of the
+  debris after the grab and never complete.
+- **Debris that re-enters on its own** (orbital decay, another mod cleaning it up) will most
+  likely leave the contract stuck until the deadline, and then it fails. Not tested yet.
+- **Debris pieces that share a name are never offered**, because Contract Configurator tracks
+  vessels by name.
+- **Kerbal Construction Time:** recovering to storage should complete the contract like a normal
+  recovery, but this was only read in the code, not flown. Storing a vessel in the VAB with the
+  debris still attached and launching it again throws an error in the claw module.
+- **Not flown in a real career yet**: only automated test rounds.
 
 ## Localization
 
@@ -61,8 +76,13 @@ together. Anything that still blows up on the pad is on me. Bug reports are welc
 
 ## Credits
 
-- The **Contract Configurator** team (nightingale, and KSP-RO today) for the framework.
-- **zer0Kerbal** and **Lisias** for ScrapYard, which is where the used parts go.
+- The **Contract Configurator** team (nightingale, and KSP-RO today) for the framework, and
+  **siimav**, who merged the fixes this pack needs.
+- **magico13** and **severedsolo**, who made ScrapYard, and **zer0Kerbal** and **Lisias**, who keep
+  it going today. That's where the used parts go.
+- **Claudinho** (Claude, by Anthropic), the AI assistant who wrote most of the configs and texts.
+  Every line was reviewed and tested by Evandro, who is the one responsible for all of it, mistakes
+  included.
 - Everyone on the forum who asked for debris-cleaning contracts over the last ten years.
 
 ## License
