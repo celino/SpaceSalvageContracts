@@ -66,9 +66,11 @@ jobs:
     runs-on: ubuntu-latest
     env:
       RUN_ID: ${{ github.run_id }}
-      KSP_GAME: /mnt/projects/projects/ksp/KSP-dev
-      KSP_MODS: /mnt/projects/projects/ksp/mods
-      CI_ROOT: /mnt/projects/projects/ksp/ci
+      # Host paths on the runner's machine. Set them as Actions variables (organization or repository settings);
+      # there is no default, so the job fails with a clear message if they are missing.
+      KSP_GAME: ${{ vars.KSP_GAME }}
+      KSP_MODS: ${{ vars.KSP_MODS }}
+      CI_ROOT: ${{ vars.KSP_CI_ROOT }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4

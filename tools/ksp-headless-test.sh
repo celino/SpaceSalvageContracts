@@ -8,16 +8,18 @@
 # of an overlay volume, and everything KSP writes, plus this pack, goes to a
 # temporary upper layer that is deleted at the end.
 #
+# Required (no defaults; on the Gitea runner they come from Actions variables):
 # KSP_GAME   host path of the KSP install used for tests
 # KSP_MODS   host path of mods symlinked into KSP_GAME (mounted read-only)
 # CI_ROOT    host path for the temporary overlay layers
+# Optional:
 # KSP_IMAGE  the ksp-moddev image (Unity player libs, Xvfb)
 set -eu
 cd "$(dirname "$0")/.."
 
-: "${KSP_GAME:=/mnt/projects/projects/ksp/KSP-dev}"
-: "${KSP_MODS:=/mnt/projects/projects/ksp/mods}"
-: "${CI_ROOT:=/mnt/projects/projects/ksp/ci}"
+: "${KSP_GAME:?set KSP_GAME to the host path of the KSP install used for tests}"
+: "${KSP_MODS:?set KSP_MODS to the host path of the mods linked into KSP_GAME}"
+: "${CI_ROOT:?set CI_ROOT to a host path for the temporary overlay layers}"
 : "${KSP_IMAGE:=ksp-moddev:2019.4.18f1}"
 id="ssc-${RUN_ID:-local-$$}"
 pack=GameData/ContractPacks/SpaceSalvageContracts
