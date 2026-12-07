@@ -1,7 +1,7 @@
 name: Validate and package
 
-# GitHub Actions. Checks the pack and builds the zip on every push and PR; on a
-# vX.Y.Z tag it also creates a GitHub release with the zip attached.
+# GitHub Actions. Checks the pack and builds the zip on every push, tag and PR.
+# It does not create releases: tools/release.py publish does, with the .sha256.
 # The in-game test (loading KSP to the main menu) only runs on the homelab's
 # Gitea runner (.gitea/workflows), since KSP can't run on GitHub's runners.
 
@@ -19,8 +19,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write   # creating the release on a tag
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -42,13 +40,3 @@ jobs:
         with:
           name: SpaceSalvageContracts
           path: ${{ steps.package.outputs.zip }}
-
-      - name: Create release
-        if: github.ref_type == 'tag'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-          ZIP: ${{ steps.package.outputs.zip }}
-        run: |
-          python3 tools/release-notes.py "$TAG" > notes.md
-          gh release create "$TAG" "$ZIP" --title "$TAG" --notes-file notes.md --verify-tag

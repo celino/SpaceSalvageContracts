@@ -1,11 +1,7 @@
 {
   "name": "SpaceSalvageContracts",
   "branch": "master",
-  "remote": "origin",
-  "host": "gitea",
-  "gitea": {
-    "api": "http://gitea.lan/api/v1",
-    "repo": "ksp/SpaceSalvageContracts"
-  },
+  "remote": "github",
+  "host": "github",
   "replace": []
 }

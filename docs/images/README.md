@@ -1,0 +1,10 @@
+# docs/images
+
+Images used by the main [README](../../README.md).
+
+| File | What it is |
+|---|---|
+| `opening.jpg` | The opening image, 1600×800. Made with an AI image tool from a prompt we wrote, like the rest of the art (see "How this was made" in the main README). |
+
+The agency logos that show up in the game are not here: they ship with the pack, in
+`GameData/ContractPacks/SpaceSalvageContracts/Agencies/`.

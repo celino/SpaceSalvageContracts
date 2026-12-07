@@ -14,8 +14,9 @@
   <img alt="Made with AI assistance, reviewed and tested by a human" src="https://img.shields.io/badge/made%20with-AI%20assistance-8a8a8a">
 </p>
 
-> **Status: test build, not released.** One contract and one agency so far. It has only been flown
-> in automated test rounds in a test install; the first flight in a real career is still pending.
+> **Status: test build, not released.** One contract and one agency so far. The current build has
+> only been run in automated test rounds in a separate test install (the flights by hand were with
+> an earlier prototype), and it has not been played in a real career yet.
 > Don't put it in a career you care about yet.
 
 [Contract Configurator](https://github.com/KSP-RO/ContractConfigurator) contracts about space junk.
@@ -51,14 +52,19 @@ copy `GameData/ContractPacks/SpaceSalvageContracts` into your `GameData`.
 - **Contract Configurator older than 2.14.0 is not blocked.** The pack asks for 2.14.0, but
   Contract Configurator only warns. With an older version the contract can lose track of the
   debris after the grab and never complete.
-- **Debris that re-enters on its own** (orbital decay, another mod cleaning it up) will most
-  likely leave the contract stuck until the deadline, and then it fails. Not tested yet.
+- **Debris destroyed before you grab it** leaves the contract active until the deadline, then it
+  fails with the penalty. Natural re-entry (orbital decay, another mod cleaning it up) should
+  behave the same, but was not tested.
+- **Debris that breaks apart while held by the claw** can still pay: recovering your craft may
+  complete the contract.
+- **Removing the pack with a Salvage Run active** makes the game fail that contract, with the
+  penalty. Finish it first.
 - **Debris pieces that share a name are never offered**, because Contract Configurator tracks
   vessels by name.
-- **Kerbal Construction Time:** recovering to storage should complete the contract like a normal
-  recovery, but this was only read in the code, not flown. Storing a vessel in the VAB with the
-  debris still attached and launching it again throws an error in the claw module.
-- **Not flown in a real career yet**: only automated test rounds.
+- **Kerbal Construction Time:** recovering to storage completes the contract like a normal
+  recovery (checked in an automated test round). Storing a vessel in the VAB with the debris still
+  attached and launching it again throws an error in the claw module.
+- **Not played in a real career yet.** The current build was only run in automated test rounds.
 
 ## Localization
 
@@ -69,8 +75,8 @@ All player-facing texts are in `Localization/` (`en-us`, `pt-br`). To add a lang
 
 I'm Evandro, and I make this with Claudinho, my AI assistant (Claude, by Anthropic). We plan
 together and nothing gets built until I approve it; Claudinho writes most of the configs and the
-first drafts of the texts and runs the automated checks; I review every change and every joke and
-fly the contracts in a test save. The images were made with AI image tools, from prompts we wrote
+first drafts of the texts and runs the automated checks; I review every change and every joke.
+Testing happens in a separate test install, by hand or in automated rounds. The images were made with AI image tools, from prompts we wrote
 together. Anything that still blows up on the pad is on me. Bug reports are welcome in
 [GitHub issues](https://github.com/celino/SpaceSalvageContracts/issues).
 
@@ -81,8 +87,7 @@ together. Anything that still blows up on the pad is on me. Bug reports are welc
 - **magico13** and **severedsolo**, who made ScrapYard, and **zer0Kerbal** and **Lisias**, who keep
   it going today. That's where the used parts go.
 - **Claudinho** (Claude, by Anthropic), the AI assistant who wrote most of the configs and texts.
-  Every line was reviewed and tested by Evandro, who is the one responsible for all of it, mistakes
-  included.
+  Every line was reviewed by Evandro, who is the one responsible for all of it, mistakes included.
 - Everyone on the forum who asked for debris-cleaning contracts over the last ten years.
 
 ## License
