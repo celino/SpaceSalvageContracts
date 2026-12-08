@@ -3,7 +3,7 @@
 What changed in each version of Space Salvage Contracts. Celino's Scraptacular reads this file out
 loud, with background music.
 
-## Unreleased
+## 0.1.0 (2026-12-08)
 
 - **Salvage Run:** grab a real piece of debris in orbit of your home world with a claw, bring it
   down and recover it. Higher debris pays more.

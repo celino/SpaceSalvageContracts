@@ -14,7 +14,7 @@
   <img alt="Made with AI assistance, reviewed and tested by a human" src="https://img.shields.io/badge/made%20with-AI%20assistance-8a8a8a">
 </p>
 
-> **Status: test build, not released.** One contract and one agency so far. It has been flown by
+> **Status: early test build.** One contract and one agency so far. It has been flown by
 > hand and in automated test rounds in a separate test install, but not in a real career yet.
 > Don't put it in a career you care about yet.
 
